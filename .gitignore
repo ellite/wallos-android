@@ -1,0 +1,19 @@
+.cache/
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+.idea/
+*.iml
+
+# Notes for coding agents, kept local.
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+PLAN.md
+.github/copilot-instructions.md
+__pycache__/

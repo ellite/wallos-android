@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Wallos" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Shown by the system while the app starts, then replaced by Theme.Wallos. -->
+    <style name="Theme.Wallos.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_logo_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Wallos</item>
+    </style>
+</resources>
