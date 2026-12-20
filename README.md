@@ -29,6 +29,7 @@
   - [Releases](#releases)
   - [Emulator and phone](#emulator-and-phone)
 - [Contributing](#contributing)
+  - [Contributors](#contributors)
   - [Translations](#translations)
 - [License](#license)
 - [Links](#links)
@@ -163,6 +164,12 @@ To install the debug build on a phone with wireless debugging, once it has been 
 Feel free to open Pull requests with bug fixes and features. I'll do my best to keep an eye on those.  
 Feel free to open issues with bug reports or feature requests. Bug fixes will take priority.  
 I welcome contributions from the community and look forward to working with you to improve this project.
+
+### Contributors
+
+<a href="https://github.com/ellite/wallos-android/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=ellite/wallos-android" />
+</a>
 
 ### Translations
 
