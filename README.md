@@ -8,6 +8,8 @@
   <p>Wallos for Android: the Open-Source Subscription Tracker, in your pocket</p>
 
   [![Stars](https://img.shields.io/github/stars/ellite/wallos-android?style=flat-square)](https://github.com/ellite/wallos-android)
+  [![Latest Release](https://img.shields.io/github/v/release/ellite/wallos-android?style=flat-square)](https://github.com/ellite/wallos-android/releases/latest)
+  [![Build](https://github.com/ellite/wallos-android/actions/workflows/release.yml/badge.svg)](https://github.com/ellite/wallos-android/actions/workflows/release.yml)
   [![License](https://img.shields.io/github/license/ellite/wallos-android?style=flat-square)](LICENSE.md)
   [![GitHub Sponsors](https://img.shields.io/github/sponsors/ellite?style=flat-square)](https://github.com/sponsors/ellite)
   [![Discord](https://img.shields.io/discord/1237073478910214235?logo=discord&style=flat-square)](https://discord.gg/anex9GUrPW)
