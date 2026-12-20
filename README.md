@@ -62,10 +62,11 @@ Connect it to your own Wallos server to have your subscriptions on your phone, o
 ## Getting the App
 
 <a href="https://play.google.com/store/apps/details?id=com.wallosapp.android"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.wallosapp.android%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fellite%2Fwallos-android%22%2C%22author%22%3A%22ellite%22%2C%22name%22%3A%22Wallos%22%7D"><img src="images/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
 <sub>Google Play and the Google Play logo are trademarks of Google LLC.</sub>
 
-Or download the APK from the [latest release](https://github.com/ellite/wallos-android/releases/latest) and install it. The APK is signed with a different key than the Google Play version, so the two cannot update each other: pick one source.
+Or get updates straight from GitHub with [Obtainium](https://github.com/ImranR98/Obtainium), or download the APK from the [latest release](https://github.com/ellite/wallos-android/releases/latest) and install it. The GitHub APK is signed with a different key than the Google Play version, so the two cannot update each other: pick one source.
 
 Needs Android 8.0 (API 26) or newer. You can also build it yourself, see [Building](#building).
 
