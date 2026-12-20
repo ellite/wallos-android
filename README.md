@@ -87,20 +87,20 @@ Moving between modes uses the same export format as Wallos, so a backup from the
 
 ## Screenshots
 
-![Screenshot](screenshots/wallos-dashboard-light.webp)
+<img src="screenshots/wallos-dashboard-light.webp" alt="Dashboard light" width="300">
 
 <details>
 <summary>See more screenshots</summary>
 
-![Screenshot](screenshots/wallos-dashboard-dark.webp)
+<img src="screenshots/wallos-dashboard-dark.webp" alt="Dashboard dark" width="300">
 
-![Screenshot](screenshots/wallos-subscriptions-light.webp) ![Screenshot](screenshots/wallos-subscriptions-dark.webp)
+<img src="screenshots/wallos-subscriptions-light.webp" alt="Subscriptions light" width="300"> <img src="screenshots/wallos-subscriptions-dark.webp" alt="Subscriptions dark" width="300">
 
-![Screenshot](screenshots/wallos-calendar-light.webp) ![Screenshot](screenshots/wallos-calendar-dark.webp)
+<img src="screenshots/wallos-calendar-light.webp" alt="Calendar light" width="300"> <img src="screenshots/wallos-calendar-dark.webp" alt="Calendar dark" width="300">
 
-![Screenshot](screenshots/wallos-stats-light.webp) ![Screenshot](screenshots/wallos-stats-dark.webp)
+<img src="screenshots/wallos-stats-light.webp" alt="Stats light" width="300"> <img src="screenshots/wallos-stats-dark.webp" alt="Stats dark" width="300">
 
-![Screenshot](screenshots/wallos-setup-light.webp) ![Screenshot](screenshots/wallos-setup-dark.webp)
+<img src="screenshots/wallos-setup-light.webp" alt="Setup light" width="300"> <img src="screenshots/wallos-setup-dark.webp" alt="Setup dark" width="300">
 
 </details>
 
