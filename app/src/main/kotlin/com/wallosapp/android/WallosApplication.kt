@@ -198,11 +198,11 @@ class WallosApplication : Application() {
     }
 
     /** Asks the server for a new key and keeps it in place of the one in use. */
-    suspend fun replaceApiKey() = withContext(Dispatchers.IO + NonCancellable) {
+    suspend fun replaceApiKey(password: String) = withContext(Dispatchers.IO + NonCancellable) {
         val current = settings.settings.first()
         val url = current.serverUrl ?: return@withContext
         // Once the server has answered, only the new key works: it has to be stored.
-        val key = (store() as RemoteStore).server.newApiKey()
+        val key = (store() as RemoteStore).server.newApiKey(password)
         settings.connect(url, Secrets.encrypt(key), current.encryptedHeaders)
     }
 

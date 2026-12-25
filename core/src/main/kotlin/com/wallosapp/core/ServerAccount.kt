@@ -428,8 +428,8 @@ fun WallosServer.calendarFeedUrl(): String {
 }
 
 /** A new API key for the account. The one this server was reached with stops working. */
-fun WallosServer.newApiKey(): String =
-    (client.call("api/users/regenerate_api_key.php")["apiKey"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotEmpty() }
+fun WallosServer.newApiKey(password: String): String =
+    (client.callJson("api/users/regenerate_api_key.php", buildJsonObject { put("current_password", password) })["apiKey"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotEmpty() }
         ?: throw ServerException(ServerException.Problem.NOT_WALLOS)
 
 /** The account and everything in it, for good. */

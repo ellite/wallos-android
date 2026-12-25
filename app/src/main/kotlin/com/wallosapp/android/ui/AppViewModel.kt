@@ -345,7 +345,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun disconnect() = launch { app.disconnect() }
 
-    suspend fun replaceApiKey() = app.replaceApiKey()
+    suspend fun replaceApiKey(password: String) = app.replaceApiKey(password)
 
     /** Deletes the account on the server, then leaves it. Throws what the server refused with. */
     suspend fun deleteAccount(id: Int, password: String) {

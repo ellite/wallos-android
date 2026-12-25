@@ -319,8 +319,13 @@ private fun ApiKeySection(viewModel: AppViewModel, encryptedKey: String?) {
     val key = remember(encryptedKey) { encryptedKey?.let(Secrets::decrypt).orEmpty() }
     var shown by remember { mutableStateOf(false) }
     var asking by rememberSaveable { mutableStateOf(false) }
+    var password by remember { mutableStateOf("") }
     var problem by remember { mutableStateOf<ServerException?>(null) }
     val scope = rememberCoroutineScope()
+    fun close() {
+        asking = false
+        password = ""
+    }
 
     SectionTitle(R.string.api_key)
     Text(stringResource(R.string.api_key_info), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -337,21 +342,29 @@ private fun ApiKeySection(viewModel: AppViewModel, encryptedKey: String?) {
         TextButton(onClick = { asking = true }) { Text(stringResource(R.string.regenerate)) }
     }
     if (asking) {
-        ReplaceDialog(
-            title = R.string.regenerate_title,
-            body = R.string.regenerate_body,
-            confirm = R.string.regenerate,
-            onConfirm = {
-                asking = false
-                scope.launch {
-                    try {
-                        viewModel.replaceApiKey()
-                    } catch (error: ServerException) {
-                        problem = error
+        AlertDialog(
+            onDismissRequest = ::close,
+            title = { Text(stringResource(R.string.regenerate_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.regenerate_body))
+                    SecretField(password, { password = it }, R.string.current_password, Modifier.fillMaxWidth(), container = MaterialTheme.colorScheme.surfaceContainerHighest)
+                }
+            },
+            confirmButton = {
+                ConfirmButton(R.string.regenerate, enabled = password.isNotEmpty()) {
+                    val entered = password
+                    close()
+                    scope.launch {
+                        try {
+                            viewModel.replaceApiKey(entered)
+                        } catch (error: ServerException) {
+                            problem = error
+                        }
                     }
                 }
             },
-            onDismiss = { asking = false },
+            dismissButton = { CancelButton(::close) },
         )
     }
     problem?.let { FailureDialog(it) { problem = null } }
