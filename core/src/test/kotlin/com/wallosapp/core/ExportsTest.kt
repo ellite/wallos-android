@@ -42,4 +42,13 @@ class ExportsTest {
         assertEquals("TRIGGER:-P3D", trigger(3))
         assertEquals("TRIGGER:-P1D", trigger(null))
     }
+
+    @Test
+    fun theCalendarLinksToTheServerWhenThereIsOne() {
+        fun links(url: String?) = calendarFile(listOf(item), 5, Instant.EPOCH, url)
+            .split("\r\n").filter { it.startsWith("URL:") || it.startsWith("ATTENDEE") }
+        assertEquals(emptyList<String>(), links(null))
+        assertEquals(listOf("URL:https://wallos.example.com"), links("https://wallos.example.com"))
+        assertEquals(listOf("URL:https://a.test/ATTENDEE:x"), links("https://a.test/\r\nATTENDEE:x"))
+    }
 }

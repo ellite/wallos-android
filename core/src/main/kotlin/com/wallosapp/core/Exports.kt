@@ -116,8 +116,13 @@ fun eventDescription(item: ExportItem): String = listOf(
     "Notes: ${item.notes}",
 ).joinToString("\n")
 
-/** The active subscriptions as the web app's calendar file has them. [notifyDays] is the general setting. */
-fun calendarFile(items: List<ExportItem>, notifyDays: Int, now: Instant): String {
+/**
+ * The active subscriptions as the web app's calendar file has them. [notifyDays] is the general setting,
+ * [serverUrl] the server the events link to, when there is one.
+ */
+fun calendarFile(items: List<ExportItem>, notifyDays: Int, now: Instant, serverUrl: String? = null): String {
+    // Without control characters, so the address cannot start another property.
+    val link = serverUrl?.filterNot { it.isISOControl() }?.trim().orEmpty()
     val date = DateTimeFormatter.BASIC_ISO_DATE
     val stamp = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC).format(now)
     val lines = mutableListOf("BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wallos//iCalendar//EN", "NAME:Wallos", "X-WR-CALNAME:Wallos")
@@ -134,6 +139,9 @@ fun calendarFile(items: List<ExportItem>, notifyDays: Int, now: Instant): String
             "DTSTART;VALUE=DATE:$day",
             "DTEND;VALUE=DATE:$day",
             fold("LOCATION:" + escape(item.url)),
+        )
+        if (link.isNotEmpty()) lines += fold("URL:$link")
+        lines += listOf(
             "STATUS:CONFIRMED",
             "TRANSP:OPAQUE",
             "BEGIN:VALARM",

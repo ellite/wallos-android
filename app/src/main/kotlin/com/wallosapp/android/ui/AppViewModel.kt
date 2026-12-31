@@ -559,7 +559,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         val text = when (format) {
             ListFormat.JSON -> subscriptionsJson(items)
             ListFormat.CSV -> subscriptionsCsv(items)
-            ListFormat.CALENDAR -> calendarFile(items, app.settings.settings.first().notifyDays, Instant.now())
+            ListFormat.CALENDAR -> calendarFile(items, app.settings.settings.first().notifyDays, Instant.now(), remote()?.server?.baseUrl)
         }
         notice.value = try {
             withContext(Dispatchers.IO) { app.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) } }
