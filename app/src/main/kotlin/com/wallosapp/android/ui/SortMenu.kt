@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.wallosapp.android.R
 import com.wallosapp.android.data.SubscriptionDetails
 import com.wallosapp.core.naturalOrder
-import com.wallosapp.core.toMainCurrency
+import com.wallosapp.core.sortPrice
 
 /** The web list's sort options, in its order. */
 enum class SortOrder(val label: Int) {
@@ -59,6 +59,8 @@ fun sections(
     noPaymentMethod: String,
     oneTime: String,
     disabledToBottom: Boolean,
+    /** Rank by the monthly price, as the list shows it. */
+    monthlyPrice: Boolean,
 ): List<Section> {
     fun category(item: SubscriptionDetails) = item.categories.filter { it.id != noCategoryId }.minByOrNull { it.sortOrder }
     fun member(item: SubscriptionDetails) = item.payers.minByOrNull { it.id }
@@ -73,8 +75,10 @@ fun sections(
         SortOrder.NAME -> compareBy(String.CASE_INSENSITIVE_ORDER) { it.subscription.name }
         SortOrder.ALPHANUMERIC -> compareBy(naturalOrder) { it.subscription.name }
         SortOrder.NEWEST -> compareByDescending { it.subscription.id }
-        // Dearest first, compared in one currency.
-        SortOrder.PRICE -> compareByDescending { toMainCurrency(it.subscription.price, it.currency.rate) ?: it.subscription.price }
+        // Dearest first, compared in one currency and per month when the list shows monthly prices.
+        SortOrder.PRICE -> compareByDescending {
+            sortPrice(it.subscription.price, it.currency.rate, it.subscription.cycle, it.subscription.frequency, monthlyPrice)
+        }
         SortOrder.RENEWAL_TYPE -> compareBy { it.subscription.autoRenew }
         else -> null
     }

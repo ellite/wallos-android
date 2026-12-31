@@ -223,6 +223,7 @@ fun SubscriptionsScreen(
                     stringResource(R.string.no_category), stringResource(R.string.nobody),
                     stringResource(R.string.no_payment_method), stringResource(R.string.lifetime_purchases),
                     Display.DISABLED_TO_BOTTOM in settings.display,
+                    Display.MONTHLY_PRICE in settings.display,
                 )
                 val view = ListView(settings.display, main)
                 if (settings.gridView) {
