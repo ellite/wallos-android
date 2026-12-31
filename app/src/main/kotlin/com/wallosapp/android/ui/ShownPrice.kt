@@ -11,7 +11,7 @@ import com.wallosapp.android.data.Currency
 import com.wallosapp.android.data.SubscriptionDetails
 import com.wallosapp.core.Display
 import com.wallosapp.core.DisplaySettings
-import com.wallosapp.core.pricePerMonth
+import com.wallosapp.core.listPrice
 import com.wallosapp.core.toMainCurrency
 import java.time.LocalDate
 
@@ -29,7 +29,7 @@ fun shownPrice(item: SubscriptionDetails, display: DisplaySettings, main: Curren
             currency = main
         }
     }
-    if (Display.MONTHLY_PRICE in display) amount = pricePerMonth(amount, subscription.cycle, subscription.frequency)
+    amount = listPrice(amount, subscription.cycle, subscription.frequency, Display.MONTHLY_PRICE in display)
     val original = formatMoney(subscription.price, item.currency)
         .takeIf { Display.ORIGINAL_PRICE in display && amount != subscription.price }
     return ShownPrice(formatMoney(amount, currency), original)

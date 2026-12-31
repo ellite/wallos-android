@@ -31,6 +31,13 @@ class SortPriceTest {
     }
 
     @Test
+    fun rowsShowOneTimePurchasesAtFullPrice() {
+        assertEquals(49.0, listPrice(49.0, Cycle.ONE_TIME, 1, monthly = true), 0.001)
+        assertEquals(10.0, listPrice(120.0, Cycle.YEARS, 1, monthly = true), 0.001)
+        assertEquals(120.0, listPrice(120.0, Cycle.YEARS, 1, monthly = false), 0.001)
+    }
+
+    @Test
     fun treatsFrequencyZeroAsOne() {
         assertEquals(15.0, sortPrice(15.0, 1.0, Cycle.MONTHS, 0, monthly = true), 0.001)
     }
