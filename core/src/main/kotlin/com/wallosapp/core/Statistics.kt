@@ -24,6 +24,7 @@ data class StatItem(
     val payers: List<String> = emptyList(),
     /** How much of it counts in the totals while the figures are filtered by who pays or by category. */
     val share: Double = 1.0,
+    val paidAt: LocalDate? = null,
 ) {
     val monthly: Double? get() = price?.let { pricePerMonth(it, cycle, frequency) }
 }
@@ -62,13 +63,10 @@ fun statistics(items: List<StatItem>, today: LocalDate, all: List<StatItem> = it
     val monthly = active.sumOf { it.counted() }
     val endOfMonth = YearMonth.from(today).atEndOfMonth()
 
-    val due = recurring.filter { it.nextPayment in today..endOfMonth }.sumOf { item ->
-        // Whole payments only: later ones before the month ends count too.
-        val payments = BillingSchedule.occurrences(
-            item.nextPayment, item.cycle, item.frequency, null, true, item.nextPayment, endOfMonth,
+    val due = active.sumOf { item ->
+        item.price!! * item.share * BillingSchedule.stillDue(
+            item.nextPayment, item.cycle, item.frequency, item.anchor, item.autoRenew, item.paidAt, today, endOfMonth,
         ).size
-        val repeats = item.cycle == Cycle.DAYS || item.cycle == Cycle.WEEKS
-        item.price!! * item.share * if (repeats) payments else 1
     }
 
     fun shares(pairs: List<Pair<String?, Double>>) = pairs

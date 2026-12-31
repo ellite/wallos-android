@@ -33,8 +33,8 @@ class StatisticsTest {
         assertEquals(result.monthly / 3, result.averageMonthly, 0.001)
         assertEquals("Weekly box", result.mostExpensive!!.name)
         assertEquals("Domain", result.cheapest!!.name)
-        // 20 March once, and 12, 19 and 26 March for the weekly one.
-        assertEquals(10.0 + 15.0, result.dueThisMonth, 0.001)
+        // 20 March once, 12, 19 and 26 March for the weekly one, and the one-time purchase.
+        assertEquals(10.0 + 15.0 + 99.0, result.dueThisMonth, 0.001)
         assertEquals(1, result.manualRenewals)
         assertEquals(1, result.inactiveCount)
         assertEquals(8.0, result.monthlySavings, 0.001)
@@ -62,5 +62,18 @@ class StatisticsTest {
         assertEquals(0.0, result.monthly, 0.0)
         assertEquals(0.0, result.averageMonthly, 0.0)
         assertNull(result.cheapest)
+    }
+
+    @Test
+    fun amountDueLeavesOutPaidPaymentsAndCountsOneTimePurchases() {
+        val today = LocalDate.parse("2028-02-10")
+        fun due(next: String, cycle: Cycle = Cycle.WEEKS, paidAt: String? = null) = BillingSchedule.stillDue(
+            LocalDate.parse(next), cycle, 1, null, true, paidAt?.let(LocalDate::parse), today, LocalDate.parse("2028-02-29"),
+        ).map { it.dayOfMonth }
+
+        assertEquals(listOf(15, 22, 29), due("2028-02-15"))
+        assertEquals(listOf(22, 29), due("2028-02-15", paidAt = "2028-02-09"))
+        assertEquals(listOf(29), due("2028-02-29"))
+        assertEquals(listOf(20), due("2028-02-20", Cycle.ONE_TIME))
     }
 }

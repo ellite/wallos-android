@@ -76,6 +76,7 @@ fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @
             FigureLine(R.string.active_subscriptions, stats.activeCount.toString())
             FigureLine(R.string.monthly_cost, formatMoney(stats.monthly, main))
             FigureLine(R.string.yearly_cost, formatMoney(stats.yearly, main))
+            FigureLine(R.string.due_this_month, formatMoney(stats.dueThisMonth, main))
         }
         if (stats.notConverted > 0) {
             Text(

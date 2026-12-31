@@ -164,6 +164,7 @@ data class SubscriptionDetails(
         currencyCode = currency.code,
         startDate = subscription.startDate,
         anchor = subscription.anchorDate,
+        paidAt = subscription.paidAt,
         cancellationDate = subscription.cancellationDate,
         payers = payers.map { it.name },
     )

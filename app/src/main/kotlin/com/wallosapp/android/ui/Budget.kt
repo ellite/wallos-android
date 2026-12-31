@@ -45,7 +45,7 @@ fun periodName(period: Period): String = formatDate(period.start) + " – " + fo
 fun amountDue(subscriptions: List<SubscriptionDetails>, from: LocalDate, to: LocalDate): Double =
     subscriptions.filterNot { it.subscription.inactive }.sumOf { item ->
         with(item.subscription) {
-            val times = BillingSchedule.occurrences(nextPayment, cycle, frequency, anchorDate, autoRenew, from, to).size
+            val times = BillingSchedule.stillDue(nextPayment, cycle, frequency, anchorDate, autoRenew, paidAt, from, to).size
             times * (toMainCurrency(price, item.currency.rate) ?: 0.0)
         }
     }

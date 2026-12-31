@@ -103,9 +103,14 @@ fun CalendarScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @C
     }
 
     val amounts = payments.flatMap { (date, items) ->
-        items.map { date to (toMainCurrency(it.subscription.price, it.currency.rate) ?: 0.0) }
+        items.map { Triple(date, it, toMainCurrency(it.subscription.price, it.currency.rate) ?: 0.0) }
     }
-    val total = amounts.sumOf { it.second }
+    val total = amounts.sumOf { it.third }
+    val stillDue = amounts.filter { (date, item, _) ->
+        with(item.subscription) {
+            date in BillingSchedule.stillDue(nextPayment, cycle, frequency, anchorDate, autoRenew, paidAt, today, range.end)
+        }
+    }.sumOf { it.third }
 
     TabPage(bottomBar) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -189,7 +194,7 @@ fun CalendarScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @C
         Figures(
             { Figure(R.string.payments, amounts.size.toString(), it) },
             { Figure(R.string.total_cost, formatMoney(total, main), it) },
-            { Figure(R.string.amount_due, formatMoney(amounts.filter { a -> !a.first.isBefore(today) }.sumOf { a -> a.second }, main), it) },
+            { Figure(R.string.amount_due, formatMoney(stillDue, main), it) },
         )
         CalendarExport(viewModel, settings.isConnected)
         val budget = if (byPeriod) settings.budget.period else settings.monthlyBudget

@@ -123,6 +123,20 @@ object BillingSchedule {
     }
 
     /**
+     * The payments from [today] to [to] that are still to be made, the one rule
+     * behind every "amount due": nothing before the recorded next payment, and
+     * not that one once it has been marked as paid.
+     */
+    fun stillDue(
+        next: LocalDate, cycle: Cycle, frequency: Int, anchor: LocalDate?, autoRenew: Boolean,
+        paidAt: LocalDate?, today: LocalDate, to: LocalDate,
+    ): List<LocalDate> {
+        val paid = isPaidThisCycle(paidAt, next, cycle, frequency, anchor, today)
+        return occurrences(next, cycle, frequency, anchor, autoRenew, today, to)
+            .filter { !it.isBefore(next) && !(paid && it == next) }
+    }
+
+    /**
      * The first payment date on or after [today]; with [renew], at least one
      * cycle later than now. Null for schedules that cannot advance.
      */
