@@ -25,11 +25,14 @@ class LocalAiTest {
     @Test
     fun `the prompt lists the subscriptions as the server does`() {
         val prompt = aiPrompt(listOf(AiSubscription("Netflix", 15.0, "EUR", Cycle.MONTHS, 1, "Streaming", "Ana")), "English")
-        assertTrue("all text should be in the user’s language: English." in prompt)
+        assertTrue("all text should be in the user's language: English." in prompt)
         assertTrue("\"price\": \"15 EUR\"" in prompt)
         assertTrue("\"frequency\": \"Every month\"" in prompt)
         assertTrue(prompt.endsWith("]"))
         assertTrue("Every 2 years" in aiPrompt(listOf(AiSubscription("a", 1.5, "", Cycle.YEARS, 2, "c", "p")), "x"))
+        val once = aiPrompt(listOf(AiSubscription("Editor", 49.0, "EUR", Cycle.ONE_TIME, 1, "c", "p")), "x")
+        assertTrue("\"frequency\": \"One-time purchase (lifetime)\"" in once)
+        assertTrue("Do NOT suggest cancelling or changing one-time purchases" in once)
     }
 
     @Test

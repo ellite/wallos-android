@@ -35,12 +35,13 @@ class AiRequest(val url: String, val headers: Map<String, String>, val body: Str
 class AiAnswer(val status: Int, val body: String)
 
 private fun frequencyText(cycle: Cycle, frequency: Int): String {
+    if (cycle == Cycle.ONE_TIME) return "One-time purchase (lifetime)"
     val unit = when (cycle) {
         Cycle.DAYS -> "day"
         Cycle.WEEKS -> "week"
         Cycle.MONTHS -> "month"
         Cycle.YEARS -> "year"
-        Cycle.ONE_TIME -> "unit"
+        Cycle.ONE_TIME -> "unit" // Returned above.
     }
     return if (frequency == 1) "Every $unit" else "Every $frequency ${unit}s"
 }
@@ -72,7 +73,7 @@ fun aiPrompt(subscriptions: List<AiSubscription>, languageName: String): String 
 The user has shared a list of their active subscriptions across household members. For each subscription, you are given:
 - Name of the service
 - Price (in original currency)
-- Payment frequency (e.g., every month, every year, etc.)
+- Payment frequency (e.g., every month, every year, etc.) — entries marked "One-time purchase (lifetime)" are perpetual licenses already paid for, not recurring costs
 - Category
 - Payer (which household member pays for it)
 
@@ -89,17 +90,18 @@ Follow these guidelines:
 - Recommend switching from monthly to yearly plans only if it provides clear savings and the user is likely to keep the service long-term.
 - Suggest looking for promo or new customer deals if a service appears overpriced.
 - Only recommend cancelling rarely used services if they do not provide unique value.
+- Do NOT suggest cancelling or changing one-time purchases (lifetime licenses) — they are already paid for and have no ongoing cost.
 
 Return the result as a JSON array. Each item in the array should have:
 - "title": a short summary of the suggestion
 - "description": a longer explanation with reasoning
 - "savings": a rough estimate like "10 EUR/month" or "60 EUR/year" (if possible)
 
-If possible, all text should be in the user’s language: $languageName. Otherwise, use English.
+If possible, all text should be in the user's language: $languageName. Otherwise, use English.
 
 Do not include any other text, just the JSON output. Absolutely no additional comments or explanations.
 
-Here is the user’s data:
+Here is the user's data:
 
 """ + Json { prettyPrint = true }.encodeToString(JsonArray.serializer(), list)
 }
