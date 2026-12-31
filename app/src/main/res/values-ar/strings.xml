@@ -409,6 +409,7 @@
     <string name="remove_background_info">يحاول إزالة خلفية الشعارات التي تختارها من البحث، وينشئ نسخة ثانية معادة التلوين للشعارات السوداء أو البيضاء لتبقى مقروءة في المظهرين الفاتح والداكن. للشعارات المضافة من الآن فقط. ميزة تجريبية.</string>
     <string name="show_monthly_price">إظهار السعر الشهري لكل اشتراك</string>
     <string name="show_converted_price">إظهار الأسعار بعملتي الرئيسية</string>
+    <string name="show_converted_dashboard">تحويل الأسعار في لوحة التحكم أيضًا</string>
     <string name="show_original_price">إظهار السعر الأصلي أيضًا عند التحويل</string>
     <string name="upcoming_to_show">المدفوعات القادمة المعروضة</string>
     <string name="show_progress">عرض تقدم الاشتراك</string>

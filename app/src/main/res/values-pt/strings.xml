@@ -409,6 +409,7 @@
     <string name="remove_background_info">Tenta remover o fundo dos logótipos escolhidos na pesquisa e cria uma segunda versão, recolorida, de logótipos pretos ou brancos para continuarem legíveis no tema claro e escuro. O fundo só é removido de logótipos adicionados a partir de agora. Experimental.</string>
     <string name="show_monthly_price">Mostrar o preço mensal de todas as subscrições</string>
     <string name="show_converted_price">Mostrar preços na minha moeda principal</string>
+    <string name="show_converted_dashboard">Converter também os preços no painel</string>
     <string name="show_original_price">Mostrar também o preço original quando convertido ou calculado</string>
     <string name="upcoming_to_show">Próximos pagamentos a mostrar</string>
     <string name="show_progress">Mostrar progresso da subscrição</string>

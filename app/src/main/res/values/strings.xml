@@ -438,6 +438,7 @@
     <string name="remove_background_info">Tries to remove the background of logos you pick from the search, and makes a second, recolored version of black or white logos so they stay readable in light and dark theme. Backgrounds are only removed from logos added from now on. Experimental.</string>
     <string name="show_monthly_price">Show the monthly price of every subscription</string>
     <string name="show_converted_price">Show prices in my main currency</string>
+    <string name="show_converted_dashboard">Also convert the prices on the dashboard</string>
     <string name="show_original_price">Also show the original price when converted or calculated</string>
     <string name="upcoming_to_show">Upcoming payments to show</string>
     <string name="show_progress">Show subscription progress</string>

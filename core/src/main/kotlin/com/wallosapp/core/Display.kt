@@ -4,6 +4,8 @@ package com.wallosapp.core
 enum class Display(val key: String) {
     MONTHLY_PRICE("monthly_price"),
     CONVERT_CURRENCY("convert_currency"),
+    /** With [CONVERT_CURRENCY], the dashboard's prices are converted too. */
+    CONVERT_DASHBOARD("convert_dashboard_prices"),
     ORIGINAL_PRICE("show_original_price"),
     PROGRESS("show_subscription_progress"),
     WEEK_STARTS_SUNDAY("week_starts_sunday"),

@@ -409,6 +409,7 @@
     <string name="remove_background_info">Prova a rimuovere lo sfondo dei loghi scelti dalla ricerca e crea una seconda versione ricolorata dei loghi neri o bianchi, così restano leggibili con tema chiaro e scuro. Lo sfondo è rimosso solo dai loghi aggiunti da ora in poi. Sperimentale.</string>
     <string name="show_monthly_price">Mostra il prezzo mensile di ogni abbonamento</string>
     <string name="show_converted_price">Mostra i prezzi nella mia valuta principale</string>
+    <string name="show_converted_dashboard">Converti anche i prezzi nella dashboard</string>
     <string name="show_original_price">Mostra anche il prezzo originale se convertito o calcolato</string>
     <string name="upcoming_to_show">Pagamenti in arrivo da mostrare</string>
     <string name="show_progress">Mostra il progresso dell\'abbonamento</string>

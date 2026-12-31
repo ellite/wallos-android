@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import com.wallosapp.android.R
 import com.wallosapp.android.data.Currency
 import com.wallosapp.android.data.SubscriptionDetails
+import com.wallosapp.core.DisplaySettings
 import java.time.LocalDate
 
 /* The web app's dashboard: rows of near-square tiles that scroll sideways. */
@@ -108,7 +109,7 @@ fun FigureLine(label: Int, value: String) {
 
 /** The logo, or the name without one, over the date and the price. */
 @Composable
-private fun PaymentTile(item: SubscriptionDetails, today: LocalDate, overdue: Boolean, onClick: () -> Unit) {
+private fun PaymentTile(item: SubscriptionDetails, price: ShownPrice, today: LocalDate, overdue: Boolean, onClick: () -> Unit) {
     val subscription = item.subscription
     Tile(148.dp, onClick) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
@@ -125,16 +126,22 @@ private fun PaymentTile(item: SubscriptionDetails, today: LocalDate, overdue: Bo
                     shortDate(subscription.nextPayment, today), style = MaterialTheme.typography.bodyLarge,
                     color = if (overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(formatMoney(subscription.price, item.currency), maxLines = 1, style = MaterialTheme.typography.titleLargeEmphasized)
+                Text(price.text, maxLines = 1, style = MaterialTheme.typography.titleLargeEmphasized)
+                price.original?.let {
+                    Text(it, maxLines = 1, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }
 }
 
 @Composable
-fun Payments(items: List<SubscriptionDetails>, today: LocalDate, onOpen: (Long) -> Unit, overdue: Boolean = false) {
+fun Payments(
+    items: List<SubscriptionDetails>, display: DisplaySettings, main: Currency?, today: LocalDate,
+    onOpen: (Long) -> Unit, overdue: Boolean = false,
+) {
     TileRow {
-        items.forEach { PaymentTile(it, today, overdue) { onOpen(it.subscription.id) } }
+        items.forEach { PaymentTile(it, dashboardPrice(it, display, main), today, overdue) { onOpen(it.subscription.id) } }
     }
 }
 

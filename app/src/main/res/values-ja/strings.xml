@@ -409,6 +409,7 @@
     <string name="remove_background_info">検索で選んだロゴの背景の削除を試み、白や黒のロゴはライトとダークの両テーマで読めるよう色を変えた版も作ります。これから追加するロゴだけが対象です。実験的な機能です。</string>
     <string name="show_monthly_price">すべての月額換算を表示</string>
     <string name="show_converted_price">価格をメイン通貨で表示</string>
+    <string name="show_converted_dashboard">ダッシュボードの価格も換算する</string>
     <string name="show_original_price">換算時は元の価格も表示</string>
     <string name="upcoming_to_show">表示する今後の支払い</string>
     <string name="show_progress">定期購入の進捗を表示する</string>

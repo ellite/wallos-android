@@ -409,6 +409,7 @@
     <string name="remove_background_info">尝试去除搜索中所选徽标的背景，并为黑色或白色徽标生成另一个换色版本，使其在浅色和深色主题下都清晰可见。仅对此后添加的徽标生效。实验功能。</string>
     <string name="show_monthly_price">显示每个订阅的月费</string>
     <string name="show_converted_price">以主货币显示价格</string>
+    <string name="show_converted_dashboard">同时转换仪表板上的价格</string>
     <string name="show_original_price">换算时同时显示原价</string>
     <string name="upcoming_to_show">要显示的即将到期付款</string>
     <string name="show_progress">显示订阅进度</string>

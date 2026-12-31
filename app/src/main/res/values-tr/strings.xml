@@ -409,6 +409,7 @@
     <string name="remove_background_info">Aramadan seçtiğiniz logoların arka planını kaldırmayı dener; siyah veya beyaz logoların açık ve koyu temada okunabilmesi için yeniden renklendirilmiş ikinci bir sürüm oluşturur. Yalnızca bundan sonra eklenen logolar için. Deneyseldir.</string>
     <string name="show_monthly_price">Her aboneliğin aylık fiyatını göster</string>
     <string name="show_converted_price">Fiyatları ana para birimimde göster</string>
+    <string name="show_converted_dashboard">Gösterge panelindeki fiyatları da dönüştür</string>
     <string name="show_original_price">Dönüştürülünce özgün fiyatı da göster</string>
     <string name="upcoming_to_show">Gösterilecek yaklaşan ödemeler</string>
     <string name="show_progress">Aboneliklerin ilerlemesini göster</string>

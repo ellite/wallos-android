@@ -409,6 +409,7 @@
     <string name="remove_background_info">Încearcă să elimine fundalul siglelor alese din căutare și creează o a doua variantă, recolorată, a siglelor negre sau albe ca să rămână lizibile în tema luminoasă și întunecată. Doar pentru siglele adăugate de acum înainte. Experimental.</string>
     <string name="show_monthly_price">Arată prețul lunar al fiecărui abonament</string>
     <string name="show_converted_price">Arată prețurile în moneda principală</string>
+    <string name="show_converted_dashboard">Convertește și prețurile din tabloul de bord</string>
     <string name="show_original_price">Arată și prețul original când e convertit sau calculat</string>
     <string name="upcoming_to_show">Plăți scadente de afișat</string>
     <string name="show_progress">Afișează progresul abonamentului</string>

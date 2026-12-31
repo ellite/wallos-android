@@ -409,6 +409,7 @@
     <string name="remove_background_info">Axtarışdan seçdiyiniz loqoların fonunu silməyə çalışır və qara və ya ağ loqoların işıqlı və tünd mövzuda oxunması üçün rəngi dəyişdirilmiş ikinci variant yaradır. Yalnız bundan sonra əlavə olunan loqolara aiddir. Eksperimentaldır.</string>
     <string name="show_monthly_price">Hər abunəliyin aylıq qiymətini göstər</string>
     <string name="show_converted_price">Qiymətləri əsas valyutamda göstər</string>
+    <string name="show_converted_dashboard">Əsas paneldəki qiymətləri də çevir</string>
     <string name="show_original_price">Çevriləndə ilkin qiyməti də göstər</string>
     <string name="upcoming_to_show">Göstəriləcək yaxınlaşan ödənişlər</string>
     <string name="show_progress">Abunənin gedişatını göstər</string>

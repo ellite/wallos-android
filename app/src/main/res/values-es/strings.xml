@@ -409,6 +409,7 @@
     <string name="remove_background_info">Intenta quitar el fondo de los logotipos que eliges en la búsqueda y crea una segunda versión, recoloreada, de los logotipos en blanco o negro para que se lean en tema claro y oscuro. Solo se quita el fondo a los logotipos añadidos a partir de ahora. Experimental.</string>
     <string name="show_monthly_price">Mostrar el precio mensual de cada suscripción</string>
     <string name="show_converted_price">Mostrar precios en mi moneda principal</string>
+    <string name="show_converted_dashboard">Convertir también los precios del panel</string>
     <string name="show_original_price">Mostrar también el precio original si se convierte o calcula</string>
     <string name="upcoming_to_show">Próximos pagos a mostrar</string>
     <string name="show_progress">Mostrar el progreso de la suscripción</string>

@@ -409,6 +409,7 @@
     <string name="remove_background_info">Pokusí se odstranit pozadí log vybraných z hledání a u černých nebo bílých log vytvoří druhou, přebarvenou verzi, aby byla čitelná ve světlém i tmavém motivu. Jen u log přidaných od teď. Experimentální.</string>
     <string name="show_monthly_price">Zobrazit měsíční cenu všech předplatných</string>
     <string name="show_converted_price">Zobrazit ceny v hlavní měně</string>
+    <string name="show_converted_dashboard">Převádět ceny také na nástěnce</string>
     <string name="show_original_price">Zobrazit i původní cenu při přepočtu</string>
     <string name="upcoming_to_show">Zobrazené plánované platby</string>
     <string name="show_progress">Zobrazovat průběh předplatného</string>

@@ -409,6 +409,7 @@
     <string name="remove_background_info">Tente de supprimer le fond des logos choisis dans la recherche et crée une seconde version recolorée des logos noirs ou blancs pour qu’ils restent lisibles en thème clair et sombre. Le fond n’est supprimé que des logos ajoutés à partir de maintenant. Expérimental.</string>
     <string name="show_monthly_price">Afficher le prix mensuel de chaque abonnement</string>
     <string name="show_converted_price">Afficher les prix dans ma devise principale</string>
+    <string name="show_converted_dashboard">Convertir aussi les prix du tableau de bord</string>
     <string name="show_original_price">Afficher aussi le prix d’origine s’il est converti ou calculé</string>
     <string name="upcoming_to_show">Paiements à venir à afficher</string>
     <string name="show_progress">Afficher la progression de l\'abonnement</string>

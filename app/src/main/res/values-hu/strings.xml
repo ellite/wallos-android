@@ -409,6 +409,7 @@
     <string name="remove_background_info">Megpróbálja eltávolítani a keresésből választott logók hátterét, és a fekete vagy fehér logókból egy átszínezett változatot is készít, hogy világos és sötét témában is olvashatók legyenek. Csak a mostantól hozzáadott logókra vonatkozik. Kísérleti.</string>
     <string name="show_monthly_price">Minden előfizetés havi árának mutatása</string>
     <string name="show_converted_price">Árak a fő pénznemben</string>
+    <string name="show_converted_dashboard">Az irányítópult árainak átváltása is</string>
     <string name="show_original_price">Az eredeti ár is látszódjon átváltáskor</string>
     <string name="upcoming_to_show">Megjelenítendő közelgő fizetések</string>
     <string name="show_progress">Előfizetés folyamatának mutatása</string>

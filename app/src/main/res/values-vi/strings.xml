@@ -409,6 +409,7 @@
     <string name="remove_background_info">Thử xóa nền của logo bạn chọn khi tìm kiếm, và tạo thêm phiên bản đổi màu cho logo đen hoặc trắng để dễ đọc ở giao diện sáng và tối. Chỉ áp dụng cho logo thêm từ bây giờ. Thử nghiệm.</string>
     <string name="show_monthly_price">Hiện giá hằng tháng của mọi gói</string>
     <string name="show_converted_price">Hiện giá theo tiền tệ chính</string>
+    <string name="show_converted_dashboard">Chuyển đổi cả giá trên trang tổng quan</string>
     <string name="show_original_price">Hiện cả giá gốc khi đã quy đổi</string>
     <string name="upcoming_to_show">Các khoản thanh toán sắp tới cần hiển thị</string>
     <string name="show_progress">Hiển thị tiến độ đăng ký</string>

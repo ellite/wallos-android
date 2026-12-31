@@ -409,6 +409,7 @@
     <string name="remove_background_info">Probeert de achtergrond te verwijderen van logo’s die je bij het zoeken kiest, en maakt van zwarte of witte logo’s een tweede, herkleurde versie zodat ze leesbaar blijven in licht en donker thema. Alleen bij logo’s die vanaf nu worden toegevoegd. Experimenteel.</string>
     <string name="show_monthly_price">Maandprijs van elk abonnement tonen</string>
     <string name="show_converted_price">Prijzen in mijn hoofdvaluta tonen</string>
+    <string name="show_converted_dashboard">Ook de prijzen op het dashboard converteren</string>
     <string name="show_original_price">Ook de oorspronkelijke prijs tonen na omrekenen of berekenen</string>
     <string name="upcoming_to_show">Weer te geven aankomende betalingen</string>
     <string name="show_progress">Toon abonnementsvoortgang</string>

@@ -409,6 +409,7 @@
     <string name="remove_background_info">Versucht, den Hintergrund von Logos aus der Suche zu entfernen, und erzeugt für schwarze oder weiße Logos eine zweite, umgefärbte Version, damit sie im hellen und dunklen Design lesbar bleiben. Hintergründe werden nur bei ab jetzt hinzugefügten Logos entfernt. Experimentell.</string>
     <string name="show_monthly_price">Monatspreis jedes Abos anzeigen</string>
     <string name="show_converted_price">Preise in meiner Hauptwährung anzeigen</string>
+    <string name="show_converted_dashboard">Preise auch auf dem Dashboard umrechnen</string>
     <string name="show_original_price">Auch den Originalpreis zeigen, wenn umgerechnet oder berechnet</string>
     <string name="upcoming_to_show">Anzuzeigende bevorstehende Zahlungen</string>
     <string name="show_progress">Abonnementfortschritt anzeigen</string>

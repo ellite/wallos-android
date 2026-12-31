@@ -409,6 +409,7 @@
     <string name="remove_background_info">Poskusi odstraniti ozadje logotipov, izbranih v iskanju, in za črne ali bele logotipe ustvari drugo, prebarvano različico, da ostanejo berljivi v svetli in temni temi. Velja le za logotipe, dodane odslej. Poskusno.</string>
     <string name="show_monthly_price">Prikaži mesečno ceno vsake naročnine</string>
     <string name="show_converted_price">Prikaži cene v glavni valuti</string>
+    <string name="show_converted_dashboard">Pretvori tudi cene na nadzorni plošči</string>
     <string name="show_original_price">Prikaži tudi izvirno ceno pri pretvorbi ali izračunu</string>
     <string name="upcoming_to_show">Prikazana prihajajoča plačila</string>
     <string name="show_progress">Prikaži napredek naročnine</string>

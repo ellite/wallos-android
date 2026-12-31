@@ -409,6 +409,7 @@
     <string name="remove_background_info">Forsøger at fjerne baggrunden på logoer, du vælger fra søgningen, og laver en anden, omfarvet version af sorte eller hvide logoer, så de kan læses i lyst og mørkt tema. Gælder kun logoer tilføjet fra nu af. Eksperimentelt.</string>
     <string name="show_monthly_price">Vis månedsprisen for alle abonnementer</string>
     <string name="show_converted_price">Vis priser i min hovedvaluta</string>
+    <string name="show_converted_dashboard">Konverter også priserne på oversigten</string>
     <string name="show_original_price">Vis også den oprindelige pris ved omregning eller beregning</string>
     <string name="upcoming_to_show">Kommende betalinger, der vises</string>
     <string name="show_progress">Vis abonnementsfremskridt</string>

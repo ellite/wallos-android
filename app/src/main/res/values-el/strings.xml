@@ -409,6 +409,7 @@
     <string name="remove_background_info">Προσπαθεί να αφαιρέσει το φόντο από λογότυπα που διαλέγετε στην αναζήτηση και φτιάχνει δεύτερη, αναχρωματισμένη εκδοχή των μαύρων ή λευκών ώστε να διαβάζονται σε φωτεινό και σκοτεινό θέμα. Μόνο για λογότυπα από εδώ και πέρα. Πειραματικό.</string>
     <string name="show_monthly_price">Εμφάνιση μηνιαίας τιμής κάθε συνδρομής</string>
     <string name="show_converted_price">Τιμές στο κύριο νόμισμά μου</string>
+    <string name="show_converted_dashboard">Μετατροπή των τιμών και στον πίνακα ελέγχου</string>
     <string name="show_original_price">Εμφάνιση και της αρχικής τιμής μετά από μετατροπή</string>
     <string name="upcoming_to_show">Επερχόμενες πληρωμές προς εμφάνιση</string>
     <string name="show_progress">Εμφάνιση προόδου συνδρομής</string>

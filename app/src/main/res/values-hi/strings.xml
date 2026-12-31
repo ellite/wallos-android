@@ -409,6 +409,7 @@
     <string name="remove_background_info">खोज से चुने लोगो की पृष्ठभूमि हटाने की कोशिश करता है, और काले या सफ़ेद लोगो का दूसरा रंगा हुआ संस्करण बनाता है ताकि वे हल्की और गहरी थीम में पढ़े जा सकें। केवल अब से जोड़े गए लोगो पर। प्रायोगिक।</string>
     <string name="show_monthly_price">हर सदस्यता की मासिक कीमत दिखाएँ</string>
     <string name="show_converted_price">कीमतें मेरी मुख्य मुद्रा में दिखाएँ</string>
+    <string name="show_converted_dashboard">डैशबोर्ड की कीमतें भी बदलें</string>
     <string name="show_original_price">बदलने पर मूल कीमत भी दिखाएँ</string>
     <string name="upcoming_to_show">दिखाए जाने वाले आने वाले भुगतान</string>
     <string name="show_progress">सब्सक्रिप्शन की प्रगति दिखाएं</string>

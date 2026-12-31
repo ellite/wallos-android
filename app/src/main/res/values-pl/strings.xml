@@ -409,6 +409,7 @@
     <string name="remove_background_info">Próbuje usunąć tło z logo wybranych w wyszukiwarce i tworzy drugą, przekolorowaną wersję czarnych lub białych logo, aby były czytelne w jasnym i ciemnym motywie. Dotyczy tylko logo dodanych od teraz. Funkcja eksperymentalna.</string>
     <string name="show_monthly_price">Pokazuj cenę miesięczną każdej subskrypcji</string>
     <string name="show_converted_price">Pokazuj ceny w walucie głównej</string>
+    <string name="show_converted_dashboard">Przeliczaj także ceny na pulpicie</string>
     <string name="show_original_price">Pokazuj też cenę oryginalną przy przeliczeniu</string>
     <string name="upcoming_to_show">Wyświetlane nadchodzące płatności</string>
     <string name="show_progress">Pokaż postęp subskrypcji</string>

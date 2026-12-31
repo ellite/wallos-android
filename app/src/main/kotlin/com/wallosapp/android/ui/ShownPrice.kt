@@ -35,6 +35,20 @@ fun shownPrice(item: SubscriptionDetails, display: DisplaySettings, main: Curren
     return ShownPrice(formatMoney(amount, currency), original)
 }
 
+/** The price on a dashboard card: as it will be charged, unless converting there is switched on too. */
+fun dashboardPrice(item: SubscriptionDetails, display: DisplaySettings, main: Currency?): ShownPrice {
+    val price = item.subscription.price
+    val charged = formatMoney(price, item.currency)
+    if (Display.CONVERT_CURRENCY !in display || Display.CONVERT_DASHBOARD !in display ||
+        main == null || main.code == item.currency.code
+    ) {
+        return ShownPrice(charged)
+    }
+    // Without a rate the price stays in its own currency.
+    val converted = toMainCurrency(price, item.currency.rate) ?: return ShownPrice(charged)
+    return ShownPrice(formatMoney(converted, main), charged.takeIf { Display.ORIGINAL_PRICE in display })
+}
+
 /** How far into the billing period, or null where no bar belongs. */
 fun shownProgress(item: SubscriptionDetails, display: DisplaySettings, today: LocalDate): Float? =
     if (Display.PROGRESS !in display || item.subscription.inactive) null

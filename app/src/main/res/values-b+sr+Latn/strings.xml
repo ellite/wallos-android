@@ -409,6 +409,7 @@
     <string name="remove_background_info">Pokušava da ukloni pozadinu logoa izabranih u pretrazi i pravi drugu, prebojenu verziju crnih ili belih logoa da bi bili čitljivi u svetloj i tamnoj temi. Samo za logoe dodate od sada. Eksperimentalno.</string>
     <string name="show_monthly_price">Prikaži mesečnu cenu svake pretplate</string>
     <string name="show_converted_price">Prikaži cene u glavnoj valuti</string>
+    <string name="show_converted_dashboard">Konvertuj i cene na kontrolnoj tabli</string>
     <string name="show_original_price">Prikaži i izvornu cenu pri preračunavanju</string>
     <string name="upcoming_to_show">Prikazane predstojeće uplate</string>
     <string name="show_progress">Prikaži napredak pretplate</string>

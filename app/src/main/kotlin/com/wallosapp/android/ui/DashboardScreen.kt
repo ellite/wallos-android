@@ -58,11 +58,11 @@ fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @
         }
         if (overdue.isNotEmpty()) {
             SectionTitle(R.string.overdue_renewals)
-            Payments(overdue, today, onOpen, overdue = true)
+            Payments(overdue, settings.display, main, today, onOpen, overdue = true)
         }
 
         SectionTitle(R.string.upcoming_payments)
-        if (upcoming.isEmpty()) Text(stringResource(R.string.no_upcoming_payments)) else Payments(upcoming, today, onOpen)
+        if (upcoming.isEmpty()) Text(stringResource(R.string.no_upcoming_payments)) else Payments(upcoming, settings.display, main, today, onOpen)
 
         settings.monthlyBudget?.let { budget ->
             SectionTitle(R.string.monthly_budget)

@@ -409,6 +409,7 @@
     <string name="remove_background_info">검색에서 고른 로고의 배경 제거를 시도하고, 검거나 흰 로고는 라이트와 다크 테마에서 모두 보이도록 색을 바꾼 버전도 만듭니다. 지금부터 추가하는 로고에만 적용됩니다. 실험 기능입니다.</string>
     <string name="show_monthly_price">모든 구독의 월 가격 표시</string>
     <string name="show_converted_price">가격을 기본 통화로 표시</string>
+    <string name="show_converted_dashboard">대시보드의 금액도 환산</string>
     <string name="show_original_price">환산할 때 원래 가격도 표시</string>
     <string name="upcoming_to_show">표시할 예정된 결제</string>
     <string name="show_progress">구독 진행도 표시</string>

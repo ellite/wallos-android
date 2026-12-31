@@ -409,6 +409,7 @@
     <string name="remove_background_info">Mencoba menghapus latar logo yang Anda pilih dari pencarian, dan membuat versi kedua berwarna ulang untuk logo hitam atau putih agar terbaca di tema terang dan gelap. Hanya untuk logo yang ditambahkan mulai sekarang. Eksperimental.</string>
     <string name="show_monthly_price">Tampilkan harga bulanan setiap langganan</string>
     <string name="show_converted_price">Tampilkan harga dalam mata uang utama</string>
+    <string name="show_converted_dashboard">Konversi juga harga di dasbor</string>
     <string name="show_original_price">Tampilkan juga harga asli saat dikonversi</string>
     <string name="upcoming_to_show">Pembayaran mendatang yang ditampilkan</string>
     <string name="show_progress">Tampilkan progres langganan</string>

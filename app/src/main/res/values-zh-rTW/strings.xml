@@ -409,6 +409,7 @@
     <string name="remove_background_info">嘗試移除搜尋中所選標誌的背景，並為黑色或白色標誌產生另一個換色版本，使其在淺色和深色主題下都清晰可見。僅對此後新增的標誌生效。實驗功能。</string>
     <string name="show_monthly_price">顯示每個訂閱的月費</string>
     <string name="show_converted_price">以主要貨幣顯示價格</string>
+    <string name="show_converted_dashboard">同時轉換儀表板上的價格</string>
     <string name="show_original_price">換算時同時顯示原價</string>
     <string name="upcoming_to_show">要顯示的即將到期付款</string>
     <string name="show_progress">顯示訂閱進度</string>

@@ -409,6 +409,7 @@
     <string name="remove_background_info">Intenta treure el fons dels logotips que tries a la cerca i crea una segona versió recolorida dels logotips blancs o negres perquè es llegeixin amb tema clar i fosc. Només es treu el fons dels logotips afegits a partir d’ara. Experimental.</string>
     <string name="show_monthly_price">Mostra el preu mensual de cada subscripció</string>
     <string name="show_converted_price">Mostra els preus en la meva moneda principal</string>
+    <string name="show_converted_dashboard">Convertir també els preus del tauler</string>
     <string name="show_original_price">Mostra també el preu original si es converteix o calcula</string>
     <string name="upcoming_to_show">Pròxims pagaments a mostrar</string>
     <string name="show_progress">Mostrar el progrés de la subscripció</string>

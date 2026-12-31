@@ -28,6 +28,7 @@ fun DisplaySection(viewModel: AppViewModel, display: DisplaySettings) {
     Panel {
         row(Display.MONTHLY_PRICE, R.string.show_monthly_price)
         row(Display.CONVERT_CURRENCY, R.string.show_converted_price)
+        row(Display.CONVERT_DASHBOARD, R.string.show_converted_dashboard)
         row(Display.ORIGINAL_PRICE, R.string.show_original_price)
     }
 

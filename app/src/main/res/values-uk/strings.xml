@@ -409,6 +409,7 @@
     <string name="remove_background_info">Намагається прибрати тло логотипів із пошуку та створює другу, перефарбовану версію чорних чи білих логотипів, щоб вони читалися у світлій і темній темах. Лише для логотипів, доданих відтепер. Експериментально.</string>
     <string name="show_monthly_price">Показувати місячну ціну всіх підписок</string>
     <string name="show_converted_price">Показувати ціни в основній валюті</string>
+    <string name="show_converted_dashboard">Конвертувати ціни й на панелі керування</string>
     <string name="show_original_price">Показувати й початкову ціну після перерахунку</string>
     <string name="upcoming_to_show">Показувані майбутні платежі</string>
     <string name="show_progress">Показати прогрес підписки</string>
