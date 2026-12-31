@@ -32,4 +32,14 @@ class ExportsTest {
         assertTrue(file.split("\r\n").all { it.toByteArray().size <= 76 })
         assertTrue(file.replace("\r\n ", "").contains("é".repeat(100)))
     }
+
+    @Test
+    fun theCalendarReminderFollowsTheSubscriptionsSetting() {
+        fun trigger(before: Int?) = calendarFile(listOf(item.copy(notifyDaysBefore = before)), 5, Instant.EPOCH)
+            .split("\r\n").single { it.startsWith("TRIGGER:") }
+        assertEquals("TRIGGER:-P5D", trigger(-1))
+        assertEquals("TRIGGER:-P0D", trigger(0))
+        assertEquals("TRIGGER:-P3D", trigger(3))
+        assertEquals("TRIGGER:-P1D", trigger(null))
+    }
 }

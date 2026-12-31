@@ -123,7 +123,7 @@ fun calendarFile(items: List<ExportItem>, notifyDays: Int, now: Instant): String
     val lines = mutableListOf("BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wallos//iCalendar//EN", "NAME:Wallos", "X-WR-CALNAME:Wallos")
     items.filterNot { it.inactive }.sortedBy { it.nextPayment }.forEach { item ->
         val before = item.notifyDaysBefore
-        val days = if (before == -1) notifyDays else before?.takeIf { it != 0 } ?: 1
+        val days = if (before == -1) notifyDays else before ?: 1
         val day = date.format(item.nextPayment)
         lines += listOf(
             "BEGIN:VEVENT",
