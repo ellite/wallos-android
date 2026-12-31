@@ -61,6 +61,8 @@ fun sections(
     disabledToBottom: Boolean,
     /** Rank by the monthly price, as the list shows it. */
     monthlyPrice: Boolean,
+    /** A category's title, with what it costs where that can be said. */
+    categoryTitle: (Long, String) -> String,
 ): List<Section> {
     fun category(item: SubscriptionDetails) = item.categories.filter { it.id != noCategoryId }.minByOrNull { it.sortOrder }
     fun member(item: SubscriptionDetails) = item.payers.minByOrNull { it.id }
@@ -94,7 +96,7 @@ fun sections(
     val (recurring, lifetime) = items.sortedWith(comparator).partition { it.subscription.cycle.recurring }
     fun title(item: SubscriptionDetails) = when (order) {
         SortOrder.MEMBER -> member(item)?.name ?: nobody
-        SortOrder.CATEGORY -> category(item)?.name ?: noCategory
+        SortOrder.CATEGORY -> category(item).let { categoryTitle(it?.id ?: noCategoryId, it?.name ?: noCategory) }
         SortOrder.PAYMENT_METHOD -> item.paymentMethod?.name ?: noPaymentMethod
         else -> null
     }

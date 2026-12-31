@@ -60,6 +60,7 @@
     <string name="sort_member">Member</string>
     <string name="sort_alphanumeric">Alphanumeric</string>
     <string name="lifetime_purchases">Lifetime purchases</string>
+    <string name="per_month">month</string>
     <string name="nobody">No member</string>
     <string name="no_payment_method">No payment method</string>
     <string name="list_view">List view</string>

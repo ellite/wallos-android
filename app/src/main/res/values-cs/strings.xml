@@ -56,6 +56,7 @@
     <string name="sort_member">Člen</string>
     <string name="sort_alphanumeric">Alfanumericky</string>
     <string name="lifetime_purchases">Doživotní nákupy</string>
+    <string name="per_month">měsíc</string>
     <string name="nobody">Žádný člen</string>
     <string name="no_payment_method">Žádný způsob platby</string>
     <string name="list_view">Zobrazení seznamu</string>

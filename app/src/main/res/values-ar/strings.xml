@@ -56,6 +56,7 @@
     <string name="sort_member">العضو</string>
     <string name="sort_alphanumeric">أبجدي رقمي</string>
     <string name="lifetime_purchases">المشتريات مدى الحياة</string>
+    <string name="per_month">شهر</string>
     <string name="nobody">بدون فرد</string>
     <string name="no_payment_method">بدون طريقة دفع</string>
     <string name="list_view">عرض القائمة</string>

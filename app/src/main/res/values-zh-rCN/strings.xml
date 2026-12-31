@@ -56,6 +56,7 @@
     <string name="sort_member">成员</string>
     <string name="sort_alphanumeric">名称</string>
     <string name="lifetime_purchases">买断购买</string>
+    <string name="per_month">月</string>
     <string name="nobody">无成员</string>
     <string name="no_payment_method">无付款方式</string>
     <string name="list_view">列表视图</string>

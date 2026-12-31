@@ -56,6 +56,7 @@
     <string name="sort_member">Miembro</string>
     <string name="sort_alphanumeric">Alfanumérico</string>
     <string name="lifetime_purchases">Compras de por vida</string>
+    <string name="per_month">mes</string>
     <string name="nobody">Sin miembro</string>
     <string name="no_payment_method">Sin método de pago</string>
     <string name="list_view">Vista de lista</string>

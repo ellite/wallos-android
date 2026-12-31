@@ -56,6 +56,7 @@
     <string name="sort_member">Член сім\'ї</string>
     <string name="sort_alphanumeric">Алфавітний порядок</string>
     <string name="lifetime_purchases">Безстрокові покупки</string>
+    <string name="per_month">місяць</string>
     <string name="nobody">Без учасника</string>
     <string name="no_payment_method">Без способу оплати</string>
     <string name="list_view">Список</string>

@@ -56,6 +56,7 @@
     <string name="sort_member">Član</string>
     <string name="sort_alphanumeric">Abecedno</string>
     <string name="lifetime_purchases">Doživljenjski nakupi</string>
+    <string name="per_month">mesec</string>
     <string name="nobody">Brez člana</string>
     <string name="no_payment_method">Brez načina plačila</string>
     <string name="list_view">Pogled seznama</string>

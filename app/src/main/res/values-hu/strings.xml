@@ -56,6 +56,7 @@
     <string name="sort_member">Tag</string>
     <string name="sort_alphanumeric">Alfanumerikus</string>
     <string name="lifetime_purchases">Élettartamra szóló vásárlások</string>
+    <string name="per_month">hó</string>
     <string name="nobody">Nincs tag</string>
     <string name="no_payment_method">Nincs fizetési mód</string>
     <string name="list_view">Listanézet</string>

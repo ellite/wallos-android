@@ -56,6 +56,7 @@
     <string name="sort_member">メンバー</string>
     <string name="sort_alphanumeric">アルファベット順</string>
     <string name="lifetime_purchases">買い切り購入</string>
+    <string name="per_month">月</string>
     <string name="nobody">メンバーなし</string>
     <string name="no_payment_method">支払い方法なし</string>
     <string name="list_view">リスト表示</string>

@@ -56,6 +56,7 @@
     <string name="sort_member">सदस्य</string>
     <string name="sort_alphanumeric">वर्णानुक्रम</string>
     <string name="lifetime_purchases">आजीवन खरीदारी</string>
+    <string name="per_month">महीना</string>
     <string name="nobody">कोई सदस्य नहीं</string>
     <string name="no_payment_method">कोई भुगतान विधि नहीं</string>
     <string name="list_view">सूची व्यू</string>

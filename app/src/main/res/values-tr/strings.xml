@@ -56,6 +56,7 @@
     <string name="sort_member">Üye</string>
     <string name="sort_alphanumeric">Alfanümerik</string>
     <string name="lifetime_purchases">Ömür boyu satın almalar</string>
+    <string name="per_month">ay</string>
     <string name="nobody">Üye yok</string>
     <string name="no_payment_method">Ödeme yöntemi yok</string>
     <string name="list_view">Liste görünümü</string>

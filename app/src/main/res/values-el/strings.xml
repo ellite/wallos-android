@@ -56,6 +56,7 @@
     <string name="sort_member">Χρήστης</string>
     <string name="sort_alphanumeric">Αλφαριθμητική</string>
     <string name="lifetime_purchases">Αγορές δια βίου</string>
+    <string name="per_month">μήνα</string>
     <string name="nobody">Κανένα μέλος</string>
     <string name="no_payment_method">Χωρίς τρόπο πληρωμής</string>
     <string name="list_view">Προβολή λίστας</string>

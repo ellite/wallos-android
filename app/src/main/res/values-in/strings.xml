@@ -56,6 +56,7 @@
     <string name="sort_member">Anggota</string>
     <string name="sort_alphanumeric">Alfanumerik</string>
     <string name="lifetime_purchases">Pembelian seumur hidup</string>
+    <string name="per_month">bulan</string>
     <string name="nobody">Tanpa anggota</string>
     <string name="no_payment_method">Tanpa metode pembayaran</string>
     <string name="list_view">Tampilan daftar</string>

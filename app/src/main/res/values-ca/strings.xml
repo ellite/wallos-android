@@ -56,6 +56,7 @@
     <string name="sort_member">Membre</string>
     <string name="sort_alphanumeric">Alfabètic</string>
     <string name="lifetime_purchases">Compres de per vida</string>
+    <string name="per_month">mes</string>
     <string name="nobody">Cap membre</string>
     <string name="no_payment_method">Cap mètode de pagament</string>
     <string name="list_view">Vista de llista</string>

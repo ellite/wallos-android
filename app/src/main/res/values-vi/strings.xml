@@ -56,6 +56,7 @@
     <string name="sort_member">Thành viên</string>
     <string name="sort_alphanumeric">Chữ và số</string>
     <string name="lifetime_purchases">Mua trọn đời</string>
+    <string name="per_month">tháng</string>
     <string name="nobody">Không có thành viên</string>
     <string name="no_payment_method">Không có phương thức thanh toán</string>
     <string name="list_view">Chế độ danh sách</string>

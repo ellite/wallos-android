@@ -56,6 +56,7 @@
     <string name="sort_member">Membru</string>
     <string name="sort_alphanumeric">Alfanumeric</string>
     <string name="lifetime_purchases">Achiziții pe viață</string>
+    <string name="per_month">lună</string>
     <string name="nobody">Niciun membru</string>
     <string name="no_payment_method">Nicio metodă de plată</string>
     <string name="list_view">Vizualizare listă</string>

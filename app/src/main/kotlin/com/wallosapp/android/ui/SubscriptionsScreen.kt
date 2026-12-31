@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.text.style.TextDecoration
+import com.wallosapp.core.CategoryCost
+import com.wallosapp.core.categoryTotals
 import com.wallosapp.core.DisplaySettings
 import com.wallosapp.core.Display
 import com.wallosapp.android.data.Currency
@@ -218,13 +220,29 @@ fun SubscriptionsScreen(
                 }
             }
             else -> {
+                val totals = if (main == null) emptyMap() else categoryTotals(
+                    list.filterNot { it.subscription.inactive }.map { item ->
+                        CategoryCost(
+                            item.subscription.price, item.subscription.cycle, item.subscription.frequency,
+                            item.currency.id, item.currency.rate,
+                            item.categories.map { it.id }.ifEmpty { listOf(noCategory) },
+                        )
+                    },
+                    main.id,
+                )
+                val perMonth = stringResource(R.string.per_month)
                 val groups = sections(
                     list, order, noCategory,
                     stringResource(R.string.no_category), stringResource(R.string.nobody),
                     stringResource(R.string.no_payment_method), stringResource(R.string.lifetime_purchases),
                     Display.DISABLED_TO_BOTTOM in settings.display,
                     Display.MONTHLY_PRICE in settings.display,
-                )
+                ) { id, name ->
+                    val total = totals[id]
+                    val currency = total?.let { t -> currencies.firstOrNull { it.id == t.currencyId } }
+                    if (total == null || currency == null) name
+                    else "$name · ${formatMoney(total.amount, currency)} / $perMonth"
+                }
                 val view = ListView(settings.display, main)
                 if (settings.gridView) {
                     SubscriptionGrid(viewModel, view, groups, today, picked, toggle, onOpen, onEdit, header)

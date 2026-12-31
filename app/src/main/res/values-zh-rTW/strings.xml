@@ -56,6 +56,7 @@
     <string name="sort_member">成員</string>
     <string name="sort_alphanumeric">英數字元</string>
     <string name="lifetime_purchases">買斷購買</string>
+    <string name="per_month">月</string>
     <string name="nobody">無成員</string>
     <string name="no_payment_method">無付款方式</string>
     <string name="list_view">清單檢視</string>
