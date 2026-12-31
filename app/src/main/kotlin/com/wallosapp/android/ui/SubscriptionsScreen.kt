@@ -185,7 +185,7 @@ fun SubscriptionsScreen(
             Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(monthly, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 sync?.state?.problem?.let { SyncProblem(it, sync) }
-                FolderCards(folders, subscriptions.orEmpty(), main, filters.folders) { id ->
+                FolderCards(folders, subscriptions.orEmpty(), main, currencies, filters.folders) { id ->
                     filters = filters.copy(folders = if (id in filters.folders) filters.folders - id else filters.folders + id)
                 }
             }

@@ -32,6 +32,8 @@ import com.wallosapp.android.R
 import com.wallosapp.android.data.Currency
 import com.wallosapp.android.data.Folder
 import com.wallosapp.android.data.SubscriptionDetails
+import com.wallosapp.core.CategoryCost
+import com.wallosapp.core.categoryTotals
 
 /** The web app's narrowest folder card on a phone. */
 private val CARD_WIDTH = 140.dp
@@ -45,6 +47,8 @@ fun FolderCards(
     folders: List<Folder>,
     subscriptions: List<SubscriptionDetails>,
     currency: Currency?,
+    /** To name a total that stays in another currency. */
+    currencies: List<Currency>,
     selected: Set<Long>,
     onToggle: (Long) -> Unit,
 ) {
@@ -56,9 +60,22 @@ fun FolderCards(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     row.forEach { folder ->
                         val inside = subscriptions.filter { it.subscription.folderId == folder.id }
-                        val monthly = inside.filterNot { it.subscription.inactive }.sumOf { it.monthlyInMainCurrency ?: 0.0 }
+                        // A folder is totalled by the same rules as a category.
+                        val running = inside.filterNot { it.subscription.inactive }.map { item ->
+                            CategoryCost(
+                                item.subscription.price, item.subscription.cycle, item.subscription.frequency,
+                                item.currency.id, item.currency.rate, listOf(folder.id),
+                            )
+                        }
+                        val total = if (currency == null) null else categoryTotals(running, currency.id)[folder.id]
+                        // Nothing recurring in it costs nothing; mixed currencies without a rate say nothing.
+                        val monthly = when {
+                            running.none { it.cycle.recurring } -> formatMoney(0.0, currency)
+                            total == null -> null
+                            else -> formatMoney(total.amount, currencies.firstOrNull { it.id == total.currencyId })
+                        }
                         FolderCard(
-                            folder, inside.size, formatMoney(monthly, currency), folder.id in selected,
+                            folder, inside.size, monthly, folder.id in selected,
                             { onToggle(folder.id) }, Modifier.weight(1f),
                         )
                     }
@@ -73,7 +90,7 @@ fun FolderCards(
 private fun FolderCard(
     folder: Folder,
     count: Int,
-    monthly: String,
+    monthly: String?,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -110,7 +127,8 @@ private fun FolderCard(
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(
-                    stringResource(R.string.folder_monthly, monthly), Modifier.padding(top = 4.dp), maxLines = 1,
+                    // Left blank rather than dropped, so the cards in a row stay level.
+                    monthly?.let { stringResource(R.string.folder_monthly, it) }.orEmpty(), Modifier.padding(top = 4.dp), maxLines = 1,
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
