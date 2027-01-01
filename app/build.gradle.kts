@@ -17,8 +17,8 @@ android {
         applicationId = "com.wallosapp.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
 
     // Release signing. Without a key the release build is left unsigned.
