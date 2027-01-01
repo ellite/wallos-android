@@ -6,9 +6,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.wallosapp.android.R
 import com.wallosapp.core.Widget
 import com.wallosapp.core.WidgetChoice
@@ -50,10 +52,13 @@ fun WidgetEditor(saved: List<WidgetChoice>, onDismiss: () -> Unit, onSave: (List
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 choices.forEachIndexed { index, choice ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(choice.shown, { on ->
-                            choices = choices.map { if (it.widget == choice.widget) it.copy(shown = on) else it }
-                        })
-                        Text(stringResource(choice.widget.title), Modifier.weight(1f))
+                        val title = stringResource(choice.widget.title)
+                        Text(title, Modifier.weight(1f))
+                        Switch(
+                            choice.shown,
+                            { on -> choices = choices.map { if (it.widget == choice.widget) it.copy(shown = on) else it } },
+                            Modifier.semantics { contentDescription = title },
+                        )
                         IconButton(onClick = { move(index, -1) }, enabled = index > 0) {
                             Icon(painterResource(R.drawable.ic_arrow_up), stringResource(R.string.move_up))
                         }

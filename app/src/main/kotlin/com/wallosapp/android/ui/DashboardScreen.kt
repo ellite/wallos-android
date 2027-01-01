@@ -1,8 +1,16 @@
 package com.wallosapp.android.ui
 
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -11,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,6 +33,7 @@ import com.wallosapp.core.deleteRecommendation
 import com.wallosapp.core.statistics
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @Composable () -> Unit, onOpen: (Long) -> Unit, onAdd: () -> Unit) {
     val subscriptions by viewModel.subscriptions.collectAsStateWithLifecycle()
@@ -53,7 +63,21 @@ fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @
     val local by viewModel.localAi.collectAsStateWithLifecycle()
     val shownRecommendations = if (settings.isConnected) recommendations else local?.recommendations.orEmpty()
 
-    TabPage(bottomBar, centered = subscriptions?.isEmpty() == true) {
+    var editing by rememberSaveable { mutableStateOf(false) }
+    val editLabel = stringResource(R.string.edit_widgets)
+    val actions: @Composable RowScope.() -> Unit = {
+        if (!subscriptions.isNullOrEmpty()) {
+            TooltipBox(
+                TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
+                tooltip = { PlainTooltip { Text(editLabel) } },
+                state = rememberTooltipState(),
+            ) {
+                IconButton(onClick = { editing = true }) { Icon(painterResource(R.drawable.ic_edit), editLabel) }
+            }
+        }
+    }
+
+    TabPage(bottomBar, actions, centered = subscriptions?.isEmpty() == true) {
         // Nothing to show yet but the way to start; null means still loading.
         if (subscriptions?.isEmpty() == true) {
             FirstSubscription(onAdd)
@@ -128,8 +152,6 @@ fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @
                 }
             }
         }
-        var editing by rememberSaveable { mutableStateOf(false) }
-        TextButton(onClick = { editing = true }) { Text(stringResource(R.string.edit_widgets)) }
         if (editing) {
             WidgetEditor(settings.display.widgets, onDismiss = { editing = false }) {
                 viewModel.setWidgets(it)
