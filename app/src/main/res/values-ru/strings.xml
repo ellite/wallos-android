@@ -639,4 +639,5 @@
     <string name="registration_failed">Регистрация не удалась, попробуйте еще раз.</string>
     <string name="registration_successful">Регистрация прошла успешно</string>
     <string name="user_email_waiting_verification">Ваша электронная почта нуждается в проверке. Пожалуйста, проверьте свою электронную почту</string>
+    <string name="edit_widgets">Изменить виджеты</string>
 </resources>

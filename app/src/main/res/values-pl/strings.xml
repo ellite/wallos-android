@@ -639,4 +639,5 @@
     <string name="registration_failed">Rejestracja nie powiodła się, spróbuj ponownie.</string>
     <string name="registration_successful">Pomyślnie zarejestrowano</string>
     <string name="user_email_waiting_verification">Twój adres e-mail musi zostać zweryfikowany. Sprawdź swój adres e-mail</string>
+    <string name="edit_widgets">Edytuj widżety</string>
 </resources>

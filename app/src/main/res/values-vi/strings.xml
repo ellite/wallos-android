@@ -603,4 +603,5 @@
     <string name="registration_failed">Đăng ký thất bại, vui lòng thử lại.</string>
     <string name="registration_successful">Đăng ký thành công</string>
     <string name="user_email_waiting_verification">Email của bạn cần được xác minh. Vui lòng kiểm tra email.</string>
+    <string name="edit_widgets">Chỉnh sửa tiện ích</string>
 </resources>

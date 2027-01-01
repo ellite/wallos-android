@@ -603,4 +603,5 @@
     <string name="registration_failed">注册失败，请重试。</string>
     <string name="registration_successful">注册成功</string>
     <string name="user_email_waiting_verification">您的电子邮件需要验证。请检查您的电子邮件</string>
+    <string name="edit_widgets">编辑小组件</string>
 </resources>

@@ -615,4 +615,5 @@
     <string name="registration_failed">रजिस्ट्रेशन विफल रहा, कृपया फिर से कोशिश करें।</string>
     <string name="registration_successful">रजिस्ट्रेशन सफल रहा</string>
     <string name="user_email_waiting_verification">आपके ईमेल का सत्यापन ज़रूरी है। कृपया अपना ईमेल देखें।</string>
+    <string name="edit_widgets">विजेट संपादित करें</string>
 </resources>

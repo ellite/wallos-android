@@ -639,4 +639,5 @@
     <string name="registration_failed">Registrace se nezdařila, zkuste to prosím znovu.</string>
     <string name="registration_successful">Úspěšná registrace</string>
     <string name="user_email_waiting_verification">Váš e-mail musí být ověřen. Zkontrolujte prosím svůj e-mail.</string>
+    <string name="edit_widgets">Upravit widgety</string>
 </resources>

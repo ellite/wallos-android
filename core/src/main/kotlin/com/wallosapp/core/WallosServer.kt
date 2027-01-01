@@ -62,6 +62,7 @@ class WallosServer(internal val client: ServerClient) {
                 on = Display.entries.filter { (display?.get(it.key) as? JsonPrimitive)?.intOrNull == 1 }.toSet(),
                 upcoming = (display?.get(UPCOMING_KEY) as? JsonPrimitive)?.intOrNull?.takeIf { it in UPCOMING_LIMITS }
                     ?: UPCOMING_LIMITS.first(),
+                widgets = widgetLayout(display?.get("dashboard_widgets")),
             ),
         )
     }
@@ -208,6 +209,10 @@ class WallosServer(internal val client: ServerClient) {
 
     fun setDisplay(setting: Display, on: Boolean) {
         client.call("api/settings/set_settings.php", mapOf(setting.key to if (on) "1" else "0"))
+    }
+
+    fun setWidgets(widgets: List<WidgetChoice>) {
+        client.callJson("api/settings/set_dashboard_widgets.php", buildJsonObject { put("widgets", widgets.toJson()) })
     }
 
     fun setUpcoming(limit: Int) {

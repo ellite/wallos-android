@@ -603,4 +603,5 @@
     <string name="registration_failed">회원가입에 실패했습니다. 다시 시도해 주세요.</string>
     <string name="registration_successful">회원가입이 완료되었습니다.</string>
     <string name="user_email_waiting_verification">이메일 인증이 필요합니다. 메일함을 확인해 주세요.</string>
+    <string name="edit_widgets">위젯 편집</string>
 </resources>

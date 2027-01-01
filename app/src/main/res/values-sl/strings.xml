@@ -639,4 +639,5 @@
     <string name="registration_failed">Registracija ni uspela, poskusite znova.</string>
     <string name="registration_successful">Registracija uspešna</string>
     <string name="user_email_waiting_verification">Vaš e-poštni naslov je treba preveriti. Prosim, preglejte vašo e-pošto.</string>
+    <string name="edit_widgets">Uredi gradnike</string>
 </resources>

@@ -615,4 +615,5 @@
     <string name="registration_failed">Qeydiyyat alınmadı, yenidən cəhd edin.</string>
     <string name="registration_successful">Qeydiyyat uğurla başa çatdı</string>
     <string name="user_email_waiting_verification">E-poçt ünvanınız təsdiqlənməlidir. Zəhmət olmasa e-poçtunuzu yoxlayın.</string>
+    <string name="edit_widgets">Vidcetləri redaktə et</string>
 </resources>

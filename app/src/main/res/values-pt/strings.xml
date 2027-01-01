@@ -627,4 +627,5 @@
     <string name="registration_failed">O registo falhou. Tente novamente</string>
     <string name="registration_successful">Registo efectuado com sucesso.</string>
     <string name="user_email_waiting_verification">O seu e-mail precisa de ser validado. Verifique o seu correio eletrónico</string>
+    <string name="edit_widgets">Editar widgets</string>
 </resources>

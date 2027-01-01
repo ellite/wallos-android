@@ -627,4 +627,5 @@
     <string name="registration_failed">Registracija nije uspela, pokušajte ponovo.</string>
     <string name="registration_successful">Registracija uspešna</string>
     <string name="user_email_waiting_verification">Vaša e-pošta treba da bude verifikovana. Molimo pregledajte E-poštu</string>
+    <string name="edit_widgets">Uredi vidžete</string>
 </resources>

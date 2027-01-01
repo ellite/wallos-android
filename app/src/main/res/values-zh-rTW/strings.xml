@@ -603,4 +603,5 @@
     <string name="registration_failed">註冊失敗，請再試一次。</string>
     <string name="registration_successful">註冊成功</string>
     <string name="user_email_waiting_verification">您的電子郵件需要驗證。請檢查您的電子郵件信箱。</string>
+    <string name="edit_widgets">編輯小工具</string>
 </resources>

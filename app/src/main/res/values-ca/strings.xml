@@ -627,4 +627,5 @@
     <string name="registration_failed">Error en el registre, intenti-ho de nou.</string>
     <string name="registration_successful">Registre completat amb èxit</string>
     <string name="user_email_waiting_verification">S\'ha de confirmar el teu correu electrònic. Comprova la teva bústia</string>
+    <string name="edit_widgets">Edita els ginys</string>
 </resources>

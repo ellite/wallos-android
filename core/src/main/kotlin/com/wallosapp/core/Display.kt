@@ -20,6 +20,10 @@ val UPCOMING_LIMITS = listOf(3, 5, 10, 20)
 const val UPCOMING_KEY = "upcoming_payments_limit"
 
 /** All off and three upcoming payments, as for a new account on the server. */
-data class DisplaySettings(val on: Set<Display> = emptySet(), val upcoming: Int = UPCOMING_LIMITS.first()) {
+data class DisplaySettings(
+    val on: Set<Display> = emptySet(),
+    val upcoming: Int = UPCOMING_LIMITS.first(),
+    val widgets: List<WidgetChoice> = DEFAULT_WIDGETS,
+) {
     operator fun contains(setting: Display) = setting in on
 }

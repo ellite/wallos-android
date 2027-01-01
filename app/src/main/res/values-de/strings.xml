@@ -615,4 +615,5 @@
     <string name="registration_failed">Registrierung fehlgeschlagen, bitte erneut versuchen.</string>
     <string name="registration_successful">Registrierung erfolgreich</string>
     <string name="user_email_waiting_verification">Ihre E-Mail muss noch verifiziert werden. Bitte überprüfen Sie Ihre E-Mail.</string>
+    <string name="edit_widgets">Widgets bearbeiten</string>
 </resources>

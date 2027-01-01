@@ -2,6 +2,8 @@ package com.wallosapp.android.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -16,6 +18,7 @@ import com.wallosapp.android.R
 import com.wallosapp.android.data.AppSettings
 import com.wallosapp.android.data.SubscriptionDetails
 import com.wallosapp.core.Recommendation
+import com.wallosapp.core.Widget
 import com.wallosapp.core.ai
 import com.wallosapp.core.deleteRecommendation
 import com.wallosapp.core.statistics
@@ -56,60 +59,81 @@ fun DashboardScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @
             FirstSubscription(onAdd)
             return@TabPage
         }
-        if (overdue.isNotEmpty()) {
-            SectionTitle(R.string.overdue_renewals)
-            Payments(overdue, settings.display, main, today, onOpen, overdue = true)
-        }
-
-        SectionTitle(R.string.upcoming_payments)
-        if (upcoming.isEmpty()) Text(stringResource(R.string.no_upcoming_payments)) else Payments(upcoming, settings.display, main, today, onOpen)
-
-        settings.monthlyBudget?.let { budget ->
-            SectionTitle(R.string.monthly_budget)
-            TileRow { BudgetTiles(R.string.monthly_cost, stats.monthly, budget, main) }
-        }
-        PeriodTiles(settings.budget, all, today, main)
-
-        // Lists from here, to break up the rows of tiles.
-        SectionTitle(R.string.your_subscriptions)
-        Panel {
-            FigureLine(R.string.active_subscriptions, stats.activeCount.toString())
-            FigureLine(R.string.monthly_cost, formatMoney(stats.monthly, main))
-            FigureLine(R.string.yearly_cost, formatMoney(stats.yearly, main))
-            FigureLine(R.string.due_this_month, formatMoney(stats.dueThisMonth, main))
-        }
-        if (stats.notConverted > 0) {
-            Text(
-                pluralStringResource(R.plurals.not_converted, stats.notConverted, stats.notConverted),
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-
-        if (stats.inactiveCount > 0) {
-            SectionTitle(R.string.your_savings)
-            Panel {
-                FigureLine(R.string.inactive_subscriptions, stats.inactiveCount.toString())
-                // Replacements can cost more than what they replaced; that is no saving.
-                if (stats.monthlySavings > 0) {
-                    FigureLine(R.string.monthly_savings, formatMoney(stats.monthlySavings, main))
-                    FigureLine(R.string.yearly_savings, formatMoney(stats.monthlySavings * 12, main))
+        for (choice in settings.display.widgets.filter { it.shown }) {
+            when (choice.widget) {
+                Widget.OVERDUE -> {
+                if (overdue.isNotEmpty()) {
+                    SectionTitle(R.string.overdue_renewals)
+                    Payments(overdue, settings.display, main, today, onOpen, overdue = true)
+                }
+                }
+                Widget.UPCOMING -> {
+                SectionTitle(R.string.upcoming_payments)
+                if (upcoming.isEmpty()) Text(stringResource(R.string.no_upcoming_payments)) else Payments(upcoming, settings.display, main, today, onOpen)
+                }
+                Widget.MONTHLY_BUDGET -> {
+                settings.monthlyBudget?.let { budget ->
+                    SectionTitle(R.string.monthly_budget)
+                    TileRow { BudgetTiles(R.string.monthly_cost, stats.monthly, budget, main) }
+                }
+                }
+                Widget.PERIOD_BUDGET -> {
+                PeriodTiles(settings.budget, all, today, main)
+                }
+                Widget.SUBSCRIPTIONS -> {
+                // Lists from here, to break up the rows of tiles.
+                SectionTitle(R.string.your_subscriptions)
+                Panel {
+                    FigureLine(R.string.active_subscriptions, stats.activeCount.toString())
+                    FigureLine(R.string.monthly_cost, formatMoney(stats.monthly, main))
+                    FigureLine(R.string.yearly_cost, formatMoney(stats.yearly, main))
+                    FigureLine(R.string.due_this_month, formatMoney(stats.dueThisMonth, main))
+                }
+                if (stats.notConverted > 0) {
+                    Text(
+                        pluralStringResource(R.plurals.not_converted, stats.notConverted, stats.notConverted),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                }
+                Widget.SAVINGS -> {
+                if (stats.inactiveCount > 0) {
+                    SectionTitle(R.string.your_savings)
+                    Panel {
+                        FigureLine(R.string.inactive_subscriptions, stats.inactiveCount.toString())
+                        // Replacements can cost more than what they replaced; that is no saving.
+                        if (stats.monthlySavings > 0) {
+                            FigureLine(R.string.monthly_savings, formatMoney(stats.monthlySavings, main))
+                            FigureLine(R.string.yearly_savings, formatMoney(stats.monthlySavings * 12, main))
+                        }
+                    }
+                }
+                }
+                Widget.AI -> {
+                if (shownRecommendations.isNotEmpty()) {
+                    SectionTitle(R.string.ai_recommendations)
+                    shownRecommendations.forEach { recommendation ->
+                        RecommendationCard(recommendation) {
+                            if (!settings.isConnected) {
+                                viewModel.deleteLocalRecommendation(recommendation.id)
+                                return@RecommendationCard
+                            }
+                            scope.launch {
+                                runCatching { viewModel.onServer { it.deleteRecommendation(recommendation.id) } }
+                                    .onSuccess { recommendations = recommendations - recommendation }
+                            }
+                        }
+                    }
+                }
                 }
             }
         }
-
-        if (shownRecommendations.isNotEmpty()) {
-            SectionTitle(R.string.ai_recommendations)
-            shownRecommendations.forEach { recommendation ->
-                RecommendationCard(recommendation) {
-                    if (!settings.isConnected) {
-                        viewModel.deleteLocalRecommendation(recommendation.id)
-                        return@RecommendationCard
-                    }
-                    scope.launch {
-                        runCatching { viewModel.onServer { it.deleteRecommendation(recommendation.id) } }
-                            .onSuccess { recommendations = recommendations - recommendation }
-                    }
-                }
+        var editing by rememberSaveable { mutableStateOf(false) }
+        TextButton(onClick = { editing = true }) { Text(stringResource(R.string.edit_widgets)) }
+        if (editing) {
+            WidgetEditor(settings.display.widgets, onDismiss = { editing = false }) {
+                viewModel.setWidgets(it)
+                editing = false
             }
         }
     }

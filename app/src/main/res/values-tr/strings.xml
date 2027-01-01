@@ -615,4 +615,5 @@
     <string name="registration_failed">Kayıt başarısız, lütfen tekrar deneyin.</string>
     <string name="registration_successful">Kayıt başarılı</string>
     <string name="user_email_waiting_verification">E-postanızın doğrulanması gerekiyor. Lütfen e-postanızı kontrol edin</string>
+    <string name="edit_widgets">Bileşenleri düzenle</string>
 </resources>

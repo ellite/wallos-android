@@ -603,4 +603,5 @@
     <string name="registration_failed">登録に失敗しました。もう一度お試しください。</string>
     <string name="registration_successful">登録に成功</string>
     <string name="user_email_waiting_verification">Eメールの確認が必要です。メールを確認してください。</string>
+    <string name="edit_widgets">ウィジェットを編集</string>
 </resources>

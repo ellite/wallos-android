@@ -600,4 +600,5 @@
     <string name="registration_failed">Registration failed, please try again.</string>
     <string name="registration_successful">Registration successful</string>
     <string name="user_email_waiting_verification">Your email needs to be verified. Please check your email.</string>
+    <string name="edit_widgets">Edit widgets</string>
 </resources>

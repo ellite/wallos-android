@@ -615,4 +615,5 @@
     <string name="registration_failed">Registreringen mislykkedes, prøv igen.</string>
     <string name="registration_successful">Registreringen lykkedes</string>
     <string name="user_email_waiting_verification">Din e-mail skal bekræftes. Tjek venligst din indbakke.</string>
+    <string name="edit_widgets">Rediger widgets</string>
 </resources>

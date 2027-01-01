@@ -627,4 +627,5 @@
     <string name="registration_failed">Înregistrarea a eșuat, încearcă din nou</string>
     <string name="registration_successful">Înregistrare reușită!</string>
     <string name="user_email_waiting_verification">Adresa de e-mail trebuie confirmată. Te rugăm să-ți verifici e-mailul.</string>
+    <string name="edit_widgets">Editează widgeturile</string>
 </resources>

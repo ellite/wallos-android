@@ -22,6 +22,7 @@ import com.wallosapp.core.googleSearchConfigured
 import com.wallosapp.core.setGoogleSearchKey
 import kotlinx.coroutines.CancellationException
 import com.wallosapp.core.Display
+import com.wallosapp.core.WidgetChoice
 import android.app.Application
 import android.net.Uri
 import androidx.work.ExistingWorkPolicy
@@ -663,6 +664,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     fun setUpcoming(limit: Int) = launch {
         val remote = remote()
         if (remote == null) app.settings.setUpcoming(limit) else attempt { remote.setUpcoming(limit) }
+    }
+
+    fun setWidgets(widgets: List<WidgetChoice>) = launch {
+        val remote = remote()
+        if (remote == null) app.settings.setWidgets(widgets) else attempt { remote.setWidgets(widgets) }
     }
 
     fun setPaid(id: Long, paid: Boolean) = change { it.setPaid(id, paid) }

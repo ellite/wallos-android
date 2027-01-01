@@ -1,6 +1,9 @@
 package com.wallosapp.android.data
 
 import com.wallosapp.core.Usage
+import com.wallosapp.core.WidgetChoice
+import com.wallosapp.core.toJson
+import com.wallosapp.core.widgetLayout
 import com.wallosapp.core.UPCOMING_LIMITS
 import com.wallosapp.core.UPCOMING_KEY
 import com.wallosapp.core.DisplaySettings
@@ -84,6 +87,8 @@ class SettingsStore(private val context: Context) {
         booleanPreferencesKey(if (server) "server_${setting.key}" else setting.key)
     private val upcoming = intPreferencesKey(UPCOMING_KEY)
     private val serverUpcoming = intPreferencesKey("server_$UPCOMING_KEY")
+    private val widgets = stringPreferencesKey("dashboard_widgets")
+    private val serverWidgets = stringPreferencesKey("server_dashboard_widgets")
     // The rest of the device's budget; the name is from when only imports set it.
     private val budgetDetails = stringPreferencesKey("imported_budget")
     private val rateProvider = intPreferencesKey("rate_provider")
@@ -125,6 +130,7 @@ class SettingsStore(private val context: Context) {
                     it[displayKey(setting, connected)] ?: (!connected && setting == Display.REMOVE_BACKGROUND)
                 }.toSet(),
                 upcoming = (if (connected) it[serverUpcoming] else it[upcoming]) ?: UPCOMING_LIMITS.first(),
+                widgets = layout(if (connected) it[serverWidgets] else it[widgets]),
             ),
             localCurrencyCode = it[mainCurrency],
             localBudget = own,
@@ -147,6 +153,9 @@ class SettingsStore(private val context: Context) {
             lastSync = it[lastSync],
         )
     }
+
+    private fun layout(json: String?) =
+        widgetLayout(json?.let { runCatching { Json.parseToJsonElement(it) }.getOrNull() })
 
     private fun parse(json: String?) =
         Budget.fromJson(json?.let { runCatching { Json.parseToJsonElement(it) as? JsonObject }.getOrNull() })
@@ -212,6 +221,7 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit {
             Display.entries.forEach { setting -> it[displayKey(setting, true)] = setting in display }
             it[serverUpcoming] = display.upcoming
+            it[serverWidgets] = display.widgets.toJson().toString()
             it[serverCurrency] = currencyCode
             it[serverBudget] = budgetJson
             it[serverNotifyDays] = days
@@ -241,7 +251,7 @@ class SettingsStore(private val context: Context) {
                 it[lastServerUrl] = url
                 it[serverHeaders]?.let { headers -> it[lastServerHeaders] = headers } ?: it.remove(lastServerHeaders)
             }
-            listOf(serverUrl, serverKey, serverHeaders, serverCurrency, serverBudget, serverNotifyDays, serverUpcoming, lastSync)
+            listOf(serverUrl, serverKey, serverHeaders, serverCurrency, serverBudget, serverNotifyDays, serverUpcoming, serverWidgets, lastSync)
                 .forEach { key -> it.remove(key) }
             Display.entries.forEach { setting -> it.remove(displayKey(setting, true)) }
         }
@@ -278,6 +288,11 @@ class SettingsStore(private val context: Context) {
     /** Standalone mode, likewise. */
     suspend fun setUpcoming(limit: Int) {
         context.dataStore.edit { it[upcoming] = limit }
+    }
+
+    /** Standalone mode, likewise. */
+    suspend fun setWidgets(choices: List<WidgetChoice>) {
+        context.dataStore.edit { it[widgets] = choices.toJson().toString() }
     }
 
     suspend fun setSort(order: String) {

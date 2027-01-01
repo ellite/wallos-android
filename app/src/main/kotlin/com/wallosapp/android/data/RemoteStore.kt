@@ -1,5 +1,6 @@
 package com.wallosapp.android.data
 
+import com.wallosapp.core.WidgetChoice
 import com.wallosapp.core.Display
 import androidx.room.withTransaction
 import com.wallosapp.core.BackupDocument
@@ -228,6 +229,8 @@ class RemoteStore(
     suspend fun setDisplay(setting: Display, on: Boolean) = write { server.setDisplay(setting, on) }
 
     suspend fun setUpcoming(limit: Int) = write { server.setUpcoming(limit) }
+
+    suspend fun setWidgets(widgets: List<WidgetChoice>) = write { server.setWidgets(widgets) }
 
     /** The server renews on its own schedule. */
     override suspend fun rollForward() = Unit
