@@ -125,15 +125,15 @@ object BillingSchedule {
     /**
      * The payments from [today] to [to] that are still to be made, the one rule
      * behind every "amount due": nothing before the recorded next payment, and
-     * not that one once it has been marked as paid.
+     * not that one once it has been marked as paid, and nothing before [start].
      */
     fun stillDue(
         next: LocalDate, cycle: Cycle, frequency: Int, anchor: LocalDate?, autoRenew: Boolean,
-        paidAt: LocalDate?, today: LocalDate, to: LocalDate,
+        paidAt: LocalDate?, today: LocalDate, to: LocalDate, start: LocalDate? = null,
     ): List<LocalDate> {
         val paid = isPaidThisCycle(paidAt, next, cycle, frequency, anchor, today)
         return occurrences(next, cycle, frequency, anchor, autoRenew, today, to)
-            .filter { !it.isBefore(next) && !(paid && it == next) }
+            .filter { !it.isBefore(next) && !(paid && it == next) && (start == null || !it.isBefore(start)) }
     }
 
     /**

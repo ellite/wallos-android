@@ -108,7 +108,7 @@ fun CalendarScreen(viewModel: AppViewModel, settings: AppSettings, bottomBar: @C
     val total = amounts.sumOf { it.third }
     val stillDue = amounts.filter { (date, item, _) ->
         with(item.subscription) {
-            date in BillingSchedule.stillDue(nextPayment, cycle, frequency, anchorDate, autoRenew, paidAt, today, range.end)
+            date in BillingSchedule.stillDue(nextPayment, cycle, frequency, anchorDate, autoRenew, paidAt, today, range.end, startDate)
         }
     }.sumOf { it.third }
 

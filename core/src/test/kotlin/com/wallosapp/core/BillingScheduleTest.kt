@@ -70,4 +70,14 @@ class BillingScheduleTest {
         assertNull(toMainCurrency(10.0, null))
         assertEquals(5.0, toMainCurrency(10.0, 2.0)!!, 0.001)
     }
+
+    @Test
+    fun nothingIsDueBeforeTheStartDate() {
+        val next = LocalDate.parse("2030-01-05")
+        val start = LocalDate.parse("2030-01-20")
+        assertEquals(
+            listOf(LocalDate.parse("2030-01-26")),
+            BillingSchedule.stillDue(next, Cycle.WEEKS, 1, null, true, null, LocalDate.parse("2030-01-01"), LocalDate.parse("2030-01-31"), start),
+        )
+    }
 }

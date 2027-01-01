@@ -65,7 +65,7 @@ fun statistics(items: List<StatItem>, today: LocalDate, all: List<StatItem> = it
 
     val due = active.sumOf { item ->
         item.price!! * item.share * BillingSchedule.stillDue(
-            item.nextPayment, item.cycle, item.frequency, item.anchor, item.autoRenew, item.paidAt, today, endOfMonth,
+            item.nextPayment, item.cycle, item.frequency, item.anchor, item.autoRenew, item.paidAt, today, endOfMonth, item.startDate,
         ).size
     }
 
