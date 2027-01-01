@@ -93,6 +93,6 @@ jobs:
           mappingFile: app/build/outputs/mapping/release/mapping.txt
           # "What's new", one file per language, 500 characters at most.
           whatsNewDirectory: distribution/whatsnew
-          # Internal testing unless the repository variable says otherwise.
-          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          # Production unless the repository variable says otherwise.
+          track: ${{ vars.PLAY_TRACK || 'production' }}
           status: completed
