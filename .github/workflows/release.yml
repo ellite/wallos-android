@@ -12,6 +12,9 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # Play is skipped until its service account secret exists.
+      PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -61,3 +64,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes
+
+      # Google Play takes a bundle signed with the upload key, not the key of the APK above.
+      - name: Decode the Play upload key
+        if: env.PLAY == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "Secret PLAY_KEYSTORE_BASE64 is not set" >&2; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: Build the bundle for Google Play
+        if: env.PLAY == 'true'
+        env:
+          WALLOS_KEYSTORE: ${{ runner.temp }}/upload.jks
+          WALLOS_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          WALLOS_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          WALLOS_KEY_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+        run: ./gradlew --no-daemon :app:bundleRelease
+
+      - name: Upload to Google Play
+        if: env.PLAY == 'true'
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.wallosapp.android
+          releaseFiles: app/build/outputs/bundle/release/app-release.aab
+          mappingFile: app/build/outputs/mapping/release/mapping.txt
+          # "What's new", one file per language, 500 characters at most.
+          whatsNewDirectory: distribution/whatsnew
+          # Internal testing unless the repository variable says otherwise.
+          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: completed
